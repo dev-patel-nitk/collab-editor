@@ -1,0 +1,286 @@
+/* FILE: client/src/App.css */
+
+/* --- 1. Global Resets --- */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+}
+
+/* --- 2. Join Screen & Authentication --- */
+.join-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #1e1e1e;
+}
+
+.join-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: #252526;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  color: white;
+  width: 320px;
+}
+
+.join-form h1 {
+  margin-top: 0;
+  text-align: center;
+  font-size: 1.5rem;
+  color: #cccccc;
+  margin-bottom: 20px;
+}
+
+/* Toggle Tabs (Create vs Join) */
+.form-toggle {
+  display: flex;
+  margin-bottom: 5px;
+  background: #3e3e42;
+  border-radius: 4px;
+  padding: 4px;
+}
+
+.form-toggle button {
+  flex: 1;
+  background: transparent;
+  color: #ccc;
+  padding: 8px;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: 0.2s;
+  font-weight: 500;
+}
+
+.form-toggle button.active {
+  background: #007acc;
+  color: white;
+  font-weight: bold;
+}
+
+/* Inputs & Submit */
+.join-form input {
+  padding: 12px;
+  border-radius: 4px;
+  border: 1px solid #3e3e42;
+  background: #3e3e42;
+  color: white;
+  outline: none;
+  font-size: 1rem;
+}
+
+.join-form button.submit-btn {
+  padding: 12px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: background 0.2s;
+  margin-top: 10px;
+}
+
+.join-form button.submit-btn:hover {
+  background: #218838;
+}
+
+/* --- 3. Editor Layout & Themes --- */
+.editor-wrapper {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  transition: background-color 0.3s;
+}
+
+/* Dark Mode (Default) */
+.editor-wrapper.vs-dark { background-color: #1e1e1e; color: #d4d4d4; }
+.editor-wrapper.vs-dark .sidebar { background-color: #252526; border-right: 1px solid #1e1e1e; }
+.editor-wrapper.vs-dark .toolbar { background-color: #2d2d2d; border-bottom: 1px solid #1e1e1e; }
+.editor-wrapper.vs-dark .users-list li { color: #cccccc; }
+
+/* Light Mode */
+.editor-wrapper.light { background-color: #ffffff; color: #333333; }
+.editor-wrapper.light .sidebar { background-color: #f3f3f3; border-right: 1px solid #e1e1e1; }
+.editor-wrapper.light .toolbar { background-color: #f9f9f9; border-bottom: 1px solid #e1e1e1; }
+.editor-wrapper.light .users-list li { color: #333333; }
+
+/* --- 4. Sidebar Styles --- */
+.sidebar {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.sidebar-header {
+  padding: 20px;
+  border-bottom: 1px solid rgba(128,128,128,0.2);
+}
+
+.sidebar-header h3 {
+  margin: 0 0 10px 0;
+  font-size: 1.1rem;
+}
+
+/* Badges Container */
+.status-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.user-count-badge {
+  background-color: #2e3b2f;
+  color: #4ade80;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  border: 1px solid #22c55e;
+}
+
+.host-badge {
+  background-color: #f59e0b;
+  color: #000;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.users-list {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.users-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.users-list li {
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+
+.user-avatar {
+  width: 30px;
+  height: 30px;
+  background-color: #007acc;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.sidebar-footer {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid rgba(128,128,128,0.2);
+}
+
+.copy-btn, .reset-btn {
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  color: white;
+  transition: 0.2s;
+}
+
+.copy-btn { background-color: #28a745; }
+.copy-btn:hover { background-color: #218838; }
+
+.reset-btn { background-color: #dc3545; }
+.reset-btn:hover { background-color: #c82333; }
+
+/* --- 5. Main Editor Area & Toolbar --- */
+.main-editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0; 
+}
+
+.toolbar {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toolbar select {
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid #555;
+  background: #3c3c3c;
+  color: white;
+  outline: none;
+  cursor: pointer;
+}
+.light .toolbar select {
+  background: white;
+  color: black;
+  border: 1px solid #ccc;
+}
+
+.toolbar input[type="range"] {
+  width: 100px;
+  cursor: pointer;
+}
+
+.theme-toggle {
+  background: transparent;
+  border: 1px solid #555;
+  color: inherit;
+  padding: 6px 12px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+.theme-toggle:hover {
+  background-color: rgba(128,128,128,0.2);
+}
+
+.typing-indicator {
+  margin-left: auto;
+  color: #fbbf24;
+  font-weight: 500;
+  font-size: 0.9rem;
+  min-width: 100px; 
+  text-align: right;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
