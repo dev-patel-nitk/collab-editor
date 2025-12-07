@@ -1,4 +1,4 @@
-
+// FILE: client/src/App.js
 import React, { useState, useEffect } from "react";
 import io from "socket.io-client";
 import CodeEditor from "./CodeEditor";
@@ -41,6 +41,15 @@ function App() {
     } else {
       socket.emit("join-room", { roomId, username, password });
     }
+  };
+
+  // NEW: Reset state to go back to Join Screen
+  const handleLeave = () => {
+    setJoined(false);
+    setRoomId("");
+    setUsername("");
+    setPassword("");
+    setIsHost(false);
   };
 
   if (!joined) {
@@ -94,7 +103,8 @@ function App() {
         socket={socket} 
         roomId={roomId} 
         username={username} 
-        isHost={isHost} 
+        isHost={isHost}
+        onLeave={handleLeave} /* Pass the function down */
       />
     </div>
   );
