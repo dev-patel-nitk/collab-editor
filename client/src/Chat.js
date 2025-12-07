@@ -1,11 +1,10 @@
-// FILE: client/src/Chat.js
+
 import React, { useState, useEffect, useRef } from "react";
 
 const Chat = ({ socket, roomId, username }) => {
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState([]);
   
-  // Auto-scroll to bottom of chat
   const messagesEndRef = useRef(null);
 
   useEffect(() => {
